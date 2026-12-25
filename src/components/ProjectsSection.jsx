@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { projectsData } from "@/lib/translations";
+import { projectsData } from "@/data/projects";
 
 export default function ProjectsSection() {
   const { lang, t } = useLanguage();
@@ -45,30 +45,30 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-24 md:py-36 hairline-t overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
     >
       <div
         className="pointer-events-none absolute top-0 right-1/4 w-[520px] h-[520px] rounded-full bg-[#186A4D]/14 blur-[140px]"
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1380px] px-6 md:px-10">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-14">
           <div className="max-w-[680px]">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#2BB673] mb-5">
+            <p className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#2BB673] mb-3 sm:mb-5">
               {t.projects.eyebrow}
             </p>
-            <h2 className="font-serif font-light text-[clamp(2.5rem,4.8vw,4.3rem)] leading-[1.02] text-[#EAE3D2] tracking-[-0.02em] mb-5">
+            <h2 className="font-serif font-light text-[clamp(2rem,4.8vw,4.3rem)] leading-[1.02] text-[#EAE3D2] tracking-[-0.02em] mb-3 sm:mb-5">
               {t.projects.title}
             </h2>
-            <p className="text-[15px] leading-[1.7] text-[#C8B99E]/82">
+            <p className="text-[13px] sm:text-[15px] leading-[1.65] sm:leading-[1.7] text-[#C8B99E]/82">
               {t.projects.subtitle}
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {t.projects.filters.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
@@ -76,7 +76,7 @@ export default function ProjectsSection() {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`relative rounded-full px-4 py-2 text-[11px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  className={`relative rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-[9.5px] sm:text-[11px] font-mono uppercase tracking-[0.1em] sm:tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? "text-[#07110D]"
                       : "border border-[#EAE3D2]/16 text-[#C8B99E]/85 hover:border-[#2BB673]/50 hover:text-[#EAE3D2]"
@@ -126,30 +126,41 @@ export default function ProjectsSection() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setSelectedProject(project)}
-                  className={`${colSpan} group relative rounded-[28px] p-7 md:p-9 cursor-pointer transition-all duration-500 flex flex-col justify-between min-h-[340px] ${
+                  className={`${colSpan} group relative rounded-[20px] sm:rounded-[28px] p-5 sm:p-7 md:p-9 cursor-pointer transition-all duration-500 flex flex-col justify-between min-h-[260px] sm:min-h-[340px] ${
                     isBeige
                       ? "editorial-beige-card hover:shadow-[0_24px_70px_rgba(234,227,210,0.12)]"
                       : "glass-emerald hover:border-[#2BB673]/42 hover:shadow-[0_24px_70px_rgba(15,61,46,0.35)]"
                   }`}
                 >
                   <div>
+                    {/* Optional Project Preview Image */}
+                    {project.image && (
+                      <div className="mb-4 sm:mb-6 overflow-hidden rounded-xl sm:rounded-2xl aspect-[16/9] border border-current/10">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
+
                     {/* Top Metadata */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
-                      <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-7">
+                      <div className="flex items-center gap-2 sm:gap-2.5">
                         <span
-                          className={`font-mono text-[10px] tracking-[0.2em] ${
+                          className={`font-mono text-[9.5px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.2em] ${
                             isBeige ? "text-[#0F3D2E]" : "text-[#2BB673]"
                           }`}
                         >
                           {project.index}
                         </span>
                         <span
-                          className={`h-px w-5 ${
+                          className={`h-px w-4 sm:w-5 ${
                             isBeige ? "bg-[#07110D]/20" : "bg-[#EAE3D2]/20"
                           }`}
                         />
                         <span
-                          className={`font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full ${
+                          className={`font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full whitespace-nowrap ${
                             isBeige
                               ? "bg-[#07110D]/08 text-[#07110D]/80"
                               : "bg-[#0F3D2E]/55 text-[#EAE3D2]/85 border border-[#EAE3D2]/12"
@@ -161,13 +172,13 @@ export default function ProjectsSection() {
 
                       {project.domainSlot && (
                         <span
-                          className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] px-3 py-1 rounded-full ${
+                          className={`inline-flex items-center gap-1 sm:gap-1.5 font-mono text-[9px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.1em] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap ${
                             isBeige
                               ? "border border-[#0F3D2E]/25 text-[#0F3D2E] bg-[#0F3D2E]/06"
                               : "border border-[#2BB673]/30 text-[#2BB673] bg-[#0F3D2E]/35"
                           }`}
                         >
-                          <Globe className="w-3 h-3" />
+                          <Globe className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                           {project.domainSlot}
                         </span>
                       )}
@@ -175,7 +186,7 @@ export default function ProjectsSection() {
 
                     {/* Title & Copy */}
                     <h3
-                      className={`font-serif text-[32px] md:text-[38px] leading-[1.06] tracking-[-0.02em] mb-3.5 transition-transform duration-500 group-hover:translate-x-0.5 ${
+                      className={`font-serif text-[25px] sm:text-[32px] md:text-[38px] leading-[1.06] tracking-[-0.02em] mb-2.5 sm:mb-3.5 transition-transform duration-500 group-hover:translate-x-0.5 ${
                         isBeige ? "text-[#07110D]" : "text-[#EAE3D2]"
                       }`}
                     >
@@ -183,7 +194,7 @@ export default function ProjectsSection() {
                     </h3>
 
                     <p
-                      className={`text-[14.5px] leading-[1.68] max-w-[540px] mb-6 ${
+                      className={`text-[13px] sm:text-[14.5px] leading-[1.6] sm:leading-[1.68] max-w-[540px] mb-4 sm:mb-6 ${
                         isBeige ? "text-[#07110D]/74" : "text-[#C8B99E]/82"
                       }`}
                     >
@@ -193,11 +204,11 @@ export default function ProjectsSection() {
 
                   <div>
                     {/* Stack Chips */}
-                    <div className="flex flex-wrap gap-1.5 mb-7">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-5 sm:mb-7">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className={`rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.06em] ${
+                          className={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9px] sm:text-[10px] tracking-[0.04em] sm:tracking-[0.06em] ${
                             isBeige
                               ? "bg-[#07110D]/07 text-[#07110D]/80"
                               : "border border-[#EAE3D2]/12 bg-[#07110D]/45 text-[#EAE3D2]/82"
@@ -210,20 +221,20 @@ export default function ProjectsSection() {
 
                     {/* Bottom Action Bar */}
                     <div
-                      className={`flex flex-wrap items-center justify-between gap-4 pt-5 border-t ${
+                      className={`flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-3.5 sm:pt-5 border-t ${
                         isBeige
                           ? "border-[#07110D]/12"
                           : "border-[#EAE3D2]/12"
                       }`}
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 sm:gap-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] ${
+                          className={`inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] ${
                             isBeige ? "text-[#07110D]" : "text-[#EAE3D2]"
                           }`}
                         >
                           <Sparkles
-                            className={`w-3.5 h-3.5 ${
+                            className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                               isBeige ? "text-[#0F3D2E]" : "text-[#2BB673]"
                             }`}
                           />
@@ -250,14 +261,14 @@ export default function ProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[10.5px] font-mono uppercase tracking-[0.16em] transition-all duration-300 ${
+                          className={`inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] transition-all duration-300 whitespace-nowrap ${
                             isBeige
                               ? "bg-[#07110D] text-[#EAE3D2] hover:bg-[#0F3D2E]"
                               : "bg-[#EAE3D2]/10 text-[#EAE3D2] hover:bg-[#EAE3D2] hover:text-[#07110D]"
                           }`}
                         >
                           <span>{t.projects.liveButton}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                         </a>
                       ) : (
                         <span
@@ -295,32 +306,42 @@ export default function ProjectsSection() {
               exit={{ opacity: 0, y: 18, scale: 0.97 }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[740px] max-h-[88vh] overflow-y-auto rounded-[28px] border border-[#EAE3D2]/18 bg-[#0B1A14] p-7 md:p-11 shadow-[0_40px_120px_rgba(0,0,0,0.75)]"
+              className="relative w-full max-w-[740px] max-h-[88vh] overflow-y-auto rounded-[22px] sm:rounded-[28px] border border-[#EAE3D2]/18 bg-[#0B1A14] p-5 sm:p-7 md:p-11 shadow-[0_40px_120px_rgba(0,0,0,0.75)]"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label={t.projects.closeModal}
-                className="absolute top-6 right-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#EAE3D2]/18 text-[#EAE3D2] hover:border-[#2BB673]/60 hover:text-[#2BB673] transition-colors cursor-pointer"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#EAE3D2]/18 text-[#EAE3D2] hover:border-[#2BB673]/60 hover:text-[#2BB673] transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
 
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <span className="font-mono text-[11px] text-[#2BB673] tracking-[0.2em]">
+              {selectedProject.image && (
+                <div className="mb-5 overflow-hidden rounded-xl sm:rounded-2xl aspect-[16/9] border border-[#EAE3D2]/12">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3.5 sm:mb-5 pr-8">
+                <span className="font-mono text-[9.5px] sm:text-[11px] text-[#2BB673] tracking-[0.18em] sm:tracking-[0.2em]">
                   CASE {selectedProject.index}
                 </span>
-                <span className="h-px w-6 bg-[#EAE3D2]/20" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C8B99E]">
+                <span className="h-px w-4 sm:w-6 bg-[#EAE3D2]/20" />
+                <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C8B99E]">
                   {selectedProject.status[lang]}
                 </span>
               </div>
 
-              <h3 className="font-serif text-[40px] md:text-[50px] leading-[1.02] text-[#EAE3D2] mb-4 pr-10">
+              <h3 className="font-serif text-[30px] sm:text-[40px] md:text-[50px] leading-[1.02] text-[#EAE3D2] mb-3 sm:mb-4 pr-8 sm:pr-10">
                 {selectedProject.title}
               </h3>
 
-              <p className="text-[15.5px] leading-[1.75] text-[#C8B99E]/88 mb-8">
+              <p className="text-[13.5px] sm:text-[15.5px] leading-[1.65] sm:leading-[1.75] text-[#C8B99E]/88 mb-6 sm:mb-8">
                 {selectedProject.description[lang]}
               </p>
 

@@ -37,7 +37,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen flex flex-col justify-between pt-28 md:pt-32 overflow-hidden architectural-grid"
+      className="relative min-h-[92vh] sm:min-h-screen flex flex-col justify-between pt-20 sm:pt-28 md:pt-32 overflow-hidden architectural-grid"
     >
       {/* Ambient Obsidian-Emerald Radial Lighting */}
       <div
@@ -50,30 +50,30 @@ export default function Hero() {
       />
 
       {/* Main Split Grid */}
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-6 md:px-10 flex-1 flex items-center py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 md:px-10 flex-1 flex items-center py-5 sm:py-8 md:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 items-center w-full">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7 flex flex-col items-start">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 rounded-full border border-[#EAE3D2]/16 bg-[#0B1A14]/75 px-4 py-1.5 backdrop-blur-md mb-8"
+              className="inline-flex items-center gap-2 sm:gap-3 rounded-full border border-[#EAE3D2]/16 bg-[#0B1A14]/75 px-3 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md mb-5 sm:mb-8 max-w-full"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2BB673] shadow-[0_0_8px_#2BB673]" />
-              <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#C8B99E] uppercase">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2BB673] shadow-[0_0_8px_#2BB673]" />
+              <span className="font-mono text-[8.5px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.2em] text-[#C8B99E] uppercase truncate">
                 {t.hero.eyebrow}
               </span>
             </motion.div>
 
             {/* Masked Display Headline */}
-            <h1 className="font-serif font-light text-[#EAE3D2] tracking-[-0.025em] leading-[0.94] mb-7">
+            <h1 className="font-serif font-light text-[#EAE3D2] tracking-[-0.025em] leading-[0.94] mb-4 sm:mb-7">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-[clamp(3.4rem,8vw,6.9rem)]"
+                  className="block text-[clamp(2.65rem,8vw,6.9rem)]"
                 >
                   {t.hero.firstName}
                 </motion.span>
@@ -83,7 +83,7 @@ export default function Hero() {
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="block italic text-[#C8B99E] text-[clamp(3.4rem,8vw,6.9rem)]"
+                  className="block italic text-[#C8B99E] text-[clamp(2.65rem,8vw,6.9rem)]"
                 >
                   {t.hero.lastName}
                 </motion.span>
@@ -94,7 +94,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-[540px] text-[15px] md:text-[17px] leading-[1.68] text-[#EAE3D2]/76 font-light mb-10"
+              className="max-w-[540px] text-[13px] sm:text-[15px] md:text-[17px] leading-[1.6] sm:leading-[1.68] text-[#EAE3D2]/76 font-light mb-6 sm:mb-10"
             >
               {t.hero.tagline}
             </motion.p>
@@ -104,31 +104,31 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3.5"
+              className="flex flex-wrap items-center gap-2 sm:gap-3.5"
             >
               <MagneticButton
                 href="#contact"
-                className="gap-2.5 rounded-full bg-[#EAE3D2] hover:bg-[#FFFFFF] text-[#07110D] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 shadow-[0_12px_36px_rgba(43,182,115,0.14)]"
+                className="gap-1.5 sm:gap-2.5 rounded-full bg-[#EAE3D2] hover:bg-[#FFFFFF] text-[#07110D] px-4 py-2.5 sm:px-7 sm:py-3.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] transition-colors duration-300 shadow-[0_12px_36px_rgba(43,182,115,0.14)] whitespace-nowrap"
               >
                 <span>{t.hero.primaryCta}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </MagneticButton>
 
               <MagneticButton
                 href="#projects"
-                className="gap-2 rounded-full border border-[#EAE3D2]/22 hover:border-[#2BB673]/70 bg-[#0B1A14]/65 text-[#EAE3D2] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] transition-colors duration-300"
+                className="gap-1.5 sm:gap-2 rounded-full border border-[#EAE3D2]/22 hover:border-[#2BB673]/70 bg-[#0B1A14]/65 text-[#EAE3D2] px-3.5 py-2.5 sm:px-6 sm:py-3.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] transition-colors duration-300 whitespace-nowrap"
               >
                 <span>{t.hero.secondaryCta}</span>
-                <ArrowDownRight className="w-4 h-4 text-[#2BB673]" />
+                <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2BB673]" />
               </MagneticButton>
 
               <a
                 href={SOCIAL_LINKS.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#C8B99E] hover:text-[#2BB673] transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-4 sm:py-3.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#C8B99E] hover:text-[#2BB673] transition-colors whitespace-nowrap"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>{t.hero.tertiaryCta}</span>
               </a>
             </motion.div>
@@ -137,7 +137,7 @@ export default function Hero() {
           {/* Right Portrait + Interactive 3D Prism Stage */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             {/* Subtle Three.js Emerald Glassmorphic Prism behind portrait */}
-            <EmeraldPrismCanvas className="absolute -inset-16 md:-inset-24 opacity-65 z-0" />
+            <EmeraldPrismCanvas className="absolute -inset-12 sm:-inset-16 md:-inset-24 opacity-65 z-0" />
 
             <motion.div
               ref={frameRef}
@@ -151,9 +151,9 @@ export default function Hero() {
                 rotateY,
                 transformPerspective: 1100,
               }}
-              className="portrait-frame relative z-10 w-full max-w-[390px] aspect-[3/4] rounded-[28px] p-[1px] bg-gradient-to-b from-[#EAE3D2]/30 via-[#2BB673]/25 to-[#EAE3D2]/08 shadow-[0_30px_90px_rgba(0,0,0,0.68)]"
+              className="portrait-frame relative z-10 w-full max-w-[270px] sm:max-w-[350px] lg:max-w-[390px] aspect-[3/4] rounded-[22px] sm:rounded-[28px] p-[1px] bg-gradient-to-b from-[#EAE3D2]/30 via-[#2BB673]/25 to-[#EAE3D2]/08 shadow-[0_30px_90px_rgba(0,0,0,0.68)]"
             >
-              <div className="relative w-full h-full rounded-[27px] overflow-hidden bg-[#0B1A14]">
+              <div className="relative w-full h-full rounded-[21px] sm:rounded-[27px] overflow-hidden bg-[#0B1A14]">
                 {!imgError ? (
                   <img
                     src="/images/abduqodir-portrait.jpg"
@@ -212,7 +212,7 @@ export default function Hero() {
 
       {/* Bottom Metrics Strip */}
       <div className="relative z-10 border-t border-[#EAE3D2]/12 bg-[#07110D]/55 backdrop-blur-md">
-        <div className="mx-auto max-w-[1380px] px-6 md:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10 py-4 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {t.hero.metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
@@ -221,10 +221,10 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.45 + idx * 0.08 }}
               className="flex flex-col lg:border-r last:border-r-0 border-[#EAE3D2]/10 lg:pr-6"
             >
-              <span className="font-serif text-2xl md:text-3xl text-[#EAE3D2] tracking-[-0.01em]">
+              <span className="font-serif text-xl sm:text-2xl md:text-3xl text-[#EAE3D2] tracking-[-0.01em]">
                 {metric.value}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/75 mt-1">
+              <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C8B99E]/75 mt-0.5 sm:mt-1">
                 {metric.label}
               </span>
             </motion.div>

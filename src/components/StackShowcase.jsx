@@ -26,31 +26,31 @@ export default function StackShowcase() {
     <section
       id="stack"
       ref={sectionRef}
-      className="relative py-24 md:py-36 hairline-t overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
     >
       <div
         className="pointer-events-none absolute top-1/3 left-0 w-[420px] h-[420px] rounded-full bg-[#0F3D2E]/22 blur-[120px]"
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1380px] px-6 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-14 lg:gap-16 items-start">
           {/* Sticky Editorial Left Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#2BB673] mb-5">
+            <p className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#2BB673] mb-3 sm:mb-5">
               {t.stack.eyebrow}
             </p>
-            <h2 className="font-serif font-light text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.03] text-[#EAE3D2] tracking-[-0.02em] mb-6">
+            <h2 className="font-serif font-light text-[clamp(2rem,4.6vw,4rem)] leading-[1.03] text-[#EAE3D2] tracking-[-0.02em] mb-4 sm:mb-6">
               {t.stack.title}
             </h2>
-            <p className="text-[15px] leading-[1.72] text-[#C8B99E]/82 max-w-[440px] mb-8">
+            <p className="text-[13px] sm:text-[15px] leading-[1.65] sm:leading-[1.72] text-[#C8B99E]/82 max-w-[440px] mb-5 sm:mb-8">
               {t.stack.subtitle}
             </p>
 
             {/* Pure JS Ecosystem Pill */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#2BB673]/30 bg-[#0F3D2E]/35 px-4 py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2BB673]" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EAE3D2]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#2BB673]/30 bg-[#0F3D2E]/35 px-3 py-1.5 sm:px-4 sm:py-2">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2BB673]" />
+              <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#EAE3D2]">
                 {t.stack.noPythonNote}
               </span>
             </div>
@@ -72,7 +72,7 @@ export default function StackShowcase() {
           </div>
 
           {/* Right Architecture Cards */}
-          <div className="lg:col-span-7 flex flex-col gap-7">
+          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-7">
             {t.stack.layers.map((layer, idx) => {
               const Icon = ICONS[idx] || Layers;
               return (
@@ -86,37 +86,37 @@ export default function StackShowcase() {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="glass-emerald group rounded-[26px] p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
+                  className="glass-emerald group rounded-[20px] sm:rounded-[26px] p-5 sm:p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
                 >
-                  <div className="flex items-start justify-between gap-4 mb-6">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105">
-                        <Icon className="w-5 h-5" />
+                  <div className="flex items-start justify-between gap-3 mb-4 sm:mb-6">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105 shrink-0">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <div>
-                        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2BB673]">
+                        <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#2BB673]">
                           {layer.step} / {layer.phase}
                         </span>
                       </div>
                     </div>
-                    <span className="font-serif italic text-3xl text-[#EAE3D2]/20 group-hover:text-[#EAE3D2]/40 transition-colors">
+                    <span className="font-serif italic text-2xl sm:text-3xl text-[#EAE3D2]/20 group-hover:text-[#EAE3D2]/40 transition-colors">
                       {layer.step}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.15] text-[#EAE3D2] mb-4">
+                  <h3 className="font-serif text-[22px] sm:text-[28px] md:text-[32px] leading-[1.15] text-[#EAE3D2] mb-2.5 sm:mb-4">
                     {layer.title}
                   </h3>
-                  <p className="text-[14.5px] leading-[1.7] text-[#C8B99E]/80 mb-7">
+                  <p className="text-[13px] sm:text-[14.5px] leading-[1.62] sm:leading-[1.7] text-[#C8B99E]/80 mb-5 sm:mb-7">
                     {layer.description}
                   </p>
 
                   {/* Architecture Tags */}
-                  <div className="flex flex-wrap gap-2 pt-6 border-t border-[#EAE3D2]/10">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-4 sm:pt-6 border-t border-[#EAE3D2]/10">
                     {layer.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-3.5 py-1.5 font-mono text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
+                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[9.5px] sm:text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
                       >
                         {tool}
                       </span>

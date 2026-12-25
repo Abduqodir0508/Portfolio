@@ -14,6 +14,7 @@ import {
 import { useLanguage } from "./LanguageContext";
 import { SOCIAL_LINKS } from "@/lib/translations";
 import MagneticButton from "./MagneticButton";
+import CustomSelect from "./CustomSelect";
 
 export default function ContactFooter({ preselectedScope = "" }) {
   const { t } = useLanguage();
@@ -113,57 +114,57 @@ export default function ContactFooter({ preselectedScope = "" }) {
   return (
     <footer
       id="contact"
-      className="relative pt-24 md:pt-36 pb-12 hairline-t bg-[#060E0B] overflow-hidden"
+      className="relative pt-16 sm:pt-24 md:pt-36 pb-10 sm:pb-12 hairline-t bg-[#060E0B] overflow-hidden"
     >
       <div
         className="pointer-events-none absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-[#0F3D2E]/35 blur-[150px]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-6 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 pb-20 border-b border-[#EAE3D2]/12">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 pb-12 sm:pb-20 border-b border-[#EAE3D2]/12">
           {/* Left Conversion Copy & Direct Channels */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#2BB673] mb-5">
+              <p className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#2BB673] mb-3 sm:mb-5">
                 {t.contact.eyebrow}
               </p>
-              <h2 className="font-serif font-light text-[clamp(2.5rem,4.8vw,4.3rem)] leading-[1.02] text-[#EAE3D2] tracking-[-0.02em] mb-6">
+              <h2 className="font-serif font-light text-[clamp(2rem,4.8vw,4.3rem)] leading-[1.02] text-[#EAE3D2] tracking-[-0.02em] mb-4 sm:mb-6">
                 {t.contact.title}
               </h2>
-              <p className="text-[15px] leading-[1.72] text-[#C8B99E]/82 max-w-[440px] mb-10">
+              <p className="text-[13px] sm:text-[15px] leading-[1.65] sm:leading-[1.72] text-[#C8B99E]/82 max-w-[440px] mb-7 sm:mb-10">
                 {t.contact.subtitle}
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C8B99E]/60 mb-4">
+              <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#C8B99E]/60 mb-3 sm:mb-4">
                 {t.contact.directTitle}
               </p>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5 sm:space-y-3">
                 {directChannels.map((item) => {
                   const Icon = item.icon;
                   const isCopied = copiedKey === item.key;
                   return (
                     <div
                       key={item.key}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#EAE3D2]/12 bg-[#0B1A14]/65 px-4 py-3.5 hover:border-[#2BB673]/38 transition-colors"
+                      className="flex items-center justify-between gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-[#EAE3D2]/12 bg-[#0B1A14]/65 px-3 py-2.5 sm:px-4 sm:py-3.5 hover:border-[#2BB673]/38 transition-colors"
                     >
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3.5 min-w-0 flex-1 group"
+                        className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 group"
                       >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F3D2E]/60 text-[#2BB673]">
-                          <Icon className="w-4 h-4" />
+                        <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#0F3D2E]/60 text-[#2BB673]">
+                          <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
                         <div className="min-w-0">
-                          <span className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C8B99E]/65">
+                          <span className="block font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/65">
                             {item.label}
                           </span>
-                          <span className="block text-[13.5px] text-[#EAE3D2] truncate group-hover:text-[#2BB673] transition-colors">
+                          <span className="block text-[12px] sm:text-[13.5px] text-[#EAE3D2] truncate group-hover:text-[#2BB673] transition-colors">
                             {item.value}
                           </span>
                         </div>
@@ -172,7 +173,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
                       <button
                         type="button"
                         onClick={() => handleCopy(item.key, item.value)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE3D2]/14 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C8B99E] hover:text-[#EAE3D2] hover:border-[#EAE3D2]/30 transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-[#EAE3D2]/14 px-2.5 py-1 sm:px-3 sm:py-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#C8B99E] hover:text-[#EAE3D2] hover:border-[#EAE3D2]/30 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                       >
                         {isCopied ? (
                           <>
@@ -195,7 +196,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
 
           {/* Right Interactive Project Brief Form */}
           <div className="lg:col-span-7">
-            <div className="glass-emerald rounded-[28px] p-7 md:p-10">
+            <div className="glass-emerald rounded-[20px] sm:rounded-[28px] p-5 sm:p-7 md:p-10">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
@@ -231,10 +232,10 @@ export default function ContactFooter({ preselectedScope = "" }) {
                   </div>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2">
+                      <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-1.5 sm:mb-2">
                         {t.contact.form.name}
                       </label>
                       <input
@@ -243,11 +244,11 @@ export default function ContactFooter({ preselectedScope = "" }) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.contact.form.namePlaceholder}
-                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-4 py-3 text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors"
+                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2">
+                      <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-1.5 sm:mb-2">
                         {t.contact.form.contact}
                       </label>
                       <input
@@ -256,23 +257,23 @@ export default function ContactFooter({ preselectedScope = "" }) {
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder={t.contact.form.contactPlaceholder}
-                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-4 py-3 text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors"
+                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Scope Chips */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2.5">
+                    <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-2 sm:mb-2.5">
                       {t.contact.form.stackLabel}
                     </label>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {t.contact.form.stackOptions.map((option) => (
                         <button
                           key={option}
                           type="button"
                           onClick={() => setScope(option)}
-                          className={`rounded-full px-3.5 py-1.5 text-[11px] font-mono transition-colors cursor-pointer ${
+                          className={`rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-[11px] font-mono transition-colors cursor-pointer whitespace-nowrap ${
                             scope === option
                               ? "bg-[#EAE3D2] text-[#07110D] font-medium"
                               : "border border-[#EAE3D2]/15 text-[#C8B99E] hover:border-[#2BB673]/50"
@@ -284,45 +285,35 @@ export default function ContactFooter({ preselectedScope = "" }) {
                     </div>
                   </div>
 
-                  {/* Budget & Timeline */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {/* Budget & Timeline (Custom Dropdowns) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2">
+                      <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-1.5 sm:mb-2">
                         {t.contact.form.budget}
                       </label>
-                      <select
+                      <CustomSelect
                         value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D] px-4 py-3 text-[14px] text-[#EAE3D2] focus:outline-none focus:border-[#2BB673]/70 transition-colors"
-                      >
-                        {t.contact.form.budgetOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setBudget}
+                        options={t.contact.form.budgetOptions}
+                        ariaLabel={t.contact.form.budget}
+                      />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2">
+                      <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-1.5 sm:mb-2">
                         {t.contact.form.timeline}
                       </label>
-                      <select
+                      <CustomSelect
                         value={timeline}
-                        onChange={(e) => setTimeline(e.target.value)}
-                        className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D] px-4 py-3 text-[14px] text-[#EAE3D2] focus:outline-none focus:border-[#2BB673]/70 transition-colors"
-                      >
-                        {t.contact.form.timelineOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setTimeline}
+                        options={t.contact.form.timelineOptions}
+                        ariaLabel={t.contact.form.timeline}
+                      />
                     </div>
                   </div>
 
                   {/* Message */}
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B99E]/80 mb-2">
+                    <label className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8B99E]/80 mb-1.5 sm:mb-2">
                       {t.contact.form.message}
                     </label>
                     <textarea
@@ -331,19 +322,19 @@ export default function ContactFooter({ preselectedScope = "" }) {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t.contact.form.messagePlaceholder}
-                      className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-4 py-3 text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors resize-none"
+                      className="w-full rounded-xl border border-[#EAE3D2]/15 bg-[#07110D]/65 px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-[14px] text-[#EAE3D2] placeholder:text-[#C8B99E]/35 focus:outline-none focus:border-[#2BB673]/70 transition-colors resize-none"
                     />
                   </div>
 
                   {errorMsg && (
-                    <p className="text-[12.5px] font-mono text-red-400">
+                    <p className="text-[12px] sm:text-[12.5px] font-mono text-red-400">
                       {errorMsg}
                     </p>
                   )}
 
                   <MagneticButton
                     type="submit"
-                    className={`w-full gap-2.5 rounded-full bg-[#EAE3D2] hover:bg-white text-[#07110D] py-4 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors ${
+                    className={`w-full gap-2 rounded-full bg-[#EAE3D2] hover:bg-white text-[#07110D] py-3 sm:py-4 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-colors ${
                       submitting ? "opacity-70 pointer-events-none" : ""
                     }`}
                   >
