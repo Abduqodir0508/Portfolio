@@ -1,0 +1,133 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Layers, ShieldCheck, Database } from "lucide-react";
+import { useLanguage } from "./LanguageContext";
+
+const ICONS = [Layers, ShieldCheck, Database];
+
+export default function StackShowcase() {
+  const { t } = useLanguage();
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return (
+    <section
+      id="stack"
+      ref={sectionRef}
+      className="relative py-24 md:py-36 hairline-t overflow-hidden"
+    >
+      <div
+        className="pointer-events-none absolute top-1/3 left-0 w-[420px] h-[420px] rounded-full bg-[#0F3D2E]/22 blur-[120px]"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto max-w-[1380px] px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Sticky Editorial Left Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-32">
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#2BB673] mb-5">
+              {t.stack.eyebrow}
+            </p>
+            <h2 className="font-serif font-light text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.03] text-[#EAE3D2] tracking-[-0.02em] mb-6">
+              {t.stack.title}
+            </h2>
+            <p className="text-[15px] leading-[1.72] text-[#C8B99E]/82 max-w-[440px] mb-8">
+              {t.stack.subtitle}
+            </p>
+
+            {/* Pure JS Ecosystem Pill */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#2BB673]/30 bg-[#0F3D2E]/35 px-4 py-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2BB673]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EAE3D2]">
+                {t.stack.noPythonNote}
+              </span>
+            </div>
+
+            {/* Scroll Progression Indicator */}
+            <div className="hidden lg:flex items-center gap-4 mt-12">
+              <div className="relative h-24 w-[2px] bg-[#EAE3D2]/12 rounded-full overflow-hidden">
+                <motion.div
+                  style={{ scaleY, transformOrigin: "top" }}
+                  className="absolute inset-0 bg-gradient-to-b from-[#2BB673] to-[#C8B99E]"
+                />
+              </div>
+              <div className="flex flex-col gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8B99E]/65">
+                <span>01 · HTML / React / Next.js</span>
+                <span>02 · Node / Express / Auth</span>
+                <span>03 · MongoDB / Supabase</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Architecture Cards */}
+          <div className="lg:col-span-7 flex flex-col gap-7">
+            {t.stack.layers.map((layer, idx) => {
+              const Icon = ICONS[idx] || Layers;
+              return (
+                <motion.article
+                  key={layer.step}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="glass-emerald group rounded-[26px] p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
+                >
+                  <div className="flex items-start justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2BB673]">
+                          {layer.step} / {layer.phase}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-serif italic text-3xl text-[#EAE3D2]/20 group-hover:text-[#EAE3D2]/40 transition-colors">
+                      {layer.step}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.15] text-[#EAE3D2] mb-4">
+                    {layer.title}
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.7] text-[#C8B99E]/80 mb-7">
+                    {layer.description}
+                  </p>
+
+                  {/* Architecture Tags */}
+                  <div className="flex flex-wrap gap-2 pt-6 border-t border-[#EAE3D2]/10">
+                    {layer.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-3.5 py-1.5 font-mono text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

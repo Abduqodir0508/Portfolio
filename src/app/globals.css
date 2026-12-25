@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #07110D;
+  --color-obsidian-soft: #0B1A14;
+  --color-obsidian-elevated: #0E221A;
+  --color-forest: #0F3D2E;
+  --color-emerald-deep: #186A4D;
+  --color-emerald-glow: #2BB673;
+  --color-beige: #EAE3D2;
+  --color-champagne: #C8B99E;
+  --color-parchment: #E8E0CF;
+  --color-ink: #07110D;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #07110D;
+  --bg-obsidian-soft: #0B1A14;
+  --accent-forest: #0F3D2E;
+  --accent-emerald: #186A4D;
+  --accent-glow: #2BB673;
+  --text-beige: #EAE3D2;
+  --text-champagne: #C8B99E;
+  --hairline: rgba(234, 227, 210, 0.14);
+  --hairline-strong: rgba(234, 227, 210, 0.28);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-beige);
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07110D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 185, 158, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 182, 115, 0.55);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Editorial Hairline Utilities */
+.hairline {
+  border-color: rgba(234, 227, 210, 0.14);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(234, 227, 210, 0.14);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(234, 227, 210, 0.14);
+}
+
+/* Editorial Glass Surfaces */
+.glass-emerald {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 61, 46, 0.22) 0%,
+    rgba(11, 26, 20, 0.72) 55%,
+    rgba(7, 17, 13, 0.88) 100%
+  );
+  border: 1px solid rgba(234, 227, 210, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Warm Beige Editorial Contrast Surface */
+.editorial-beige-card {
+  background: linear-gradient(155deg, #EFE9DA 0%, #E5DCC6 100%);
+  color: #07110D;
+  border: 1px solid rgba(7, 17, 13, 0.12);
+}
+
+/* Dramatic Studio Portrait Blending */
+.portrait-editorial {
+  object-position: center 18%;
+  filter: grayscale(100%) contrast(1.08) brightness(0.94);
+  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover .portrait-editorial {
+  filter: grayscale(58%) contrast(1.05) brightness(0.97);
+}
+
+.portrait-duotone-overlay {
+  background:
+    radial-gradient(circle at 76% 18%, rgba(43, 182, 115, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 15% 45%, rgba(15, 61, 46, 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(15, 61, 46, 0.08) 0%, rgba(7, 17, 13, 0.14) 56%, rgba(7, 17, 13, 0.90) 100%);
+  pointer-events: none;
+}
+
+.portrait-vignette {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    transparent 44%,
+    rgba(7, 17, 13, 0.50) 78%,
+    rgba(7, 17, 13, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+/* Masked Display Reveal */
+@keyframes shimmerGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.ambient-pulse {
+  animation: shimmerGlow 7s ease-in-out infinite;
+}
+
+/* Subtle Architectural Grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(234, 227, 210, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 227, 210, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-pulse {
+    animation: none;
+  }
+  .portrait-editorial {
+    transition: none;
+  }
+}
