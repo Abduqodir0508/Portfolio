@@ -12,7 +12,7 @@ export default function PackagesSection({ onSelectScope }) {
       id="packages"
       className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         <div className="max-w-[680px] mb-8 sm:mb-14">
           <p className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#2BB673] mb-3 sm:mb-5">
             {t.packages.eyebrow}
@@ -25,7 +25,7 @@ export default function PackagesSection({ onSelectScope }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-6">
           {t.packages.items.map((pkg, idx) => {
             const isHighlighted = Boolean(pkg.highlighted);
             return (
@@ -39,7 +39,7 @@ export default function PackagesSection({ onSelectScope }) {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`rounded-[20px] sm:rounded-[28px] p-5 sm:p-8 md:p-9 flex flex-col justify-between transition-all duration-500 ${
+                className={`rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-8 md:p-9 flex flex-col justify-between transition-all duration-500 ${
                   isHighlighted
                     ? "editorial-beige-card shadow-[0_24px_80px_rgba(234,227,210,0.12)]"
                     : "glass-emerald hover:border-[#2BB673]/38"
@@ -66,7 +66,7 @@ export default function PackagesSection({ onSelectScope }) {
                   </div>
 
                   <h3
-                    className={`font-serif text-[25px] sm:text-[32px] leading-[1.1] mb-2.5 sm:mb-3.5 ${
+                    className={`font-serif text-[17px] sm:text-[32px] leading-[1.15] sm:leading-[1.1] mb-1.5 sm:mb-3.5 ${
                       isHighlighted ? "text-[#07110D]" : "text-[#EAE3D2]"
                     }`}
                   >
@@ -74,7 +74,7 @@ export default function PackagesSection({ onSelectScope }) {
                   </h3>
 
                   <p
-                    className={`text-[13px] sm:text-[14.5px] leading-[1.6] sm:leading-[1.68] mb-5 sm:mb-8 ${
+                    className={`text-[12px] sm:text-[14.5px] leading-[1.5] sm:leading-[1.68] mb-3.5 sm:mb-8 ${
                       isHighlighted ? "text-[#07110D]/74" : "text-[#C8B99E]/80"
                     }`}
                   >

@@ -30,20 +30,20 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 overflow-x-clip transition-all duration-500 h-[50px] sm:h-auto flex items-center ${
           scrolled
-            ? "bg-[#07110D]/80 backdrop-blur-xl border-b border-[#EAE3D2]/12 py-2.5 sm:py-3.5"
-            : "bg-transparent border-b border-transparent py-3.5 sm:py-6"
+            ? "bg-[#07110D]/80 backdrop-blur-xl border-b border-[#EAE3D2]/12 sm:py-3.5"
+            : "bg-transparent border-b border-transparent sm:py-6"
         }`}
       >
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2 sm:gap-6">
+        <div className="mx-auto w-full max-w-[1380px] px-3 sm:px-6 md:px-10 flex items-center justify-between gap-1.5 sm:gap-6">
           {/* Brand Mark */}
           <a
             href="#top"
             className="group flex items-center gap-1.5 sm:gap-2.5 text-[#EAE3D2] text-[10px] sm:text-xs font-mono uppercase whitespace-nowrap shrink-0"
           >
-            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#2BB673] shadow-[0_0_12px_rgba(43,182,115,0.8)] transition-transform duration-300 group-hover:scale-125 shrink-0" />
-            <span className="font-medium tracking-[0.16em] sm:tracking-[0.24em]">ABDUQODIR.</span>
+            <span className="h-[6px] w-[6px] sm:h-2 sm:w-2 rounded-full bg-[#2BB673] shadow-[0_0_12px_rgba(43,182,115,0.8)] transition-transform duration-300 group-hover:scale-125 shrink-0" />
+            <span className="font-medium tracking-[0.14em] sm:tracking-[0.24em]">ABDUQODIR.</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -75,7 +75,7 @@ export default function Header() {
                     key={code}
                     type="button"
                     onClick={() => setLang(code)}
-                    className={`relative px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.1em] sm:tracking-[0.14em] rounded-full transition-colors duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`relative px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.08em] sm:tracking-[0.14em] rounded-full transition-colors duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? "text-[#07110D]"
                         : "text-[#C8B99E]/80 hover:text-[#EAE3D2]"
@@ -97,10 +97,11 @@ export default function Header() {
             {/* Primary CTA */}
             <MagneticButton
               href="#contact"
-              className="hidden sm:inline-flex gap-2 rounded-full border border-[#EAE3D2]/25 bg-[#0F3D2E]/55 hover:bg-[#186A4D] hover:border-[#2BB673]/60 px-4.5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#EAE3D2] transition-all duration-300 whitespace-nowrap shrink-0"
+              className="inline-flex gap-1 sm:gap-2 rounded-full border border-[#EAE3D2]/25 bg-[#0F3D2E]/55 hover:bg-[#186A4D] hover:border-[#2BB673]/60 px-2.5 py-1 sm:px-4.5 sm:py-2 text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#EAE3D2] transition-all duration-300 whitespace-nowrap shrink-0"
             >
-              <span>{t.nav.cta}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#2BB673]" />
+              <span className="sm:hidden">BOSHLASH</span>
+              <span className="hidden sm:inline">{t.nav.cta}</span>
+              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#2BB673]" />
             </MagneticButton>
 
             {/* Mobile Menu Button */}
@@ -108,7 +109,7 @@ export default function Header() {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#EAE3D2]/18 text-[#EAE3D2] hover:border-[#2BB673]/60 transition-colors cursor-pointer shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[#EAE3D2]/18 text-[#EAE3D2] hover:border-[#2BB673]/60 transition-colors cursor-pointer shrink-0"
             >
               {menuOpen ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
@@ -124,7 +125,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-[54px] sm:top-[68px] z-40 lg:hidden bg-[#07110D]/95 backdrop-blur-2xl border-b border-[#EAE3D2]/14 px-5 py-5 sm:px-6 sm:py-8"
+            className="fixed inset-x-0 top-[50px] sm:top-[68px] z-40 lg:hidden bg-[#07110D]/95 backdrop-blur-2xl border-b border-[#EAE3D2]/14 px-3.5 py-4 sm:px-6 sm:py-8"
           >
             <nav className="flex flex-col gap-3 sm:gap-5">
               {navItems.map((item, idx) => (

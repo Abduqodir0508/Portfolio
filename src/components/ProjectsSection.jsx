@@ -52,7 +52,7 @@ export default function ProjectsSection() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-14">
           <div className="max-w-[680px]">
@@ -99,7 +99,7 @@ export default function ProjectsSection() {
         {/* Projects Bento Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((project, idx) => {
@@ -126,7 +126,7 @@ export default function ProjectsSection() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setSelectedProject(project)}
-                  className={`${colSpan} group relative rounded-[20px] sm:rounded-[28px] p-5 sm:p-7 md:p-9 cursor-pointer transition-all duration-500 flex flex-col justify-between min-h-[260px] sm:min-h-[340px] ${
+                  className={`${colSpan} group relative rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-7 md:p-9 cursor-pointer transition-all duration-500 flex flex-col justify-between min-h-[210px] sm:min-h-[340px] ${
                     isBeige
                       ? "editorial-beige-card hover:shadow-[0_24px_70px_rgba(234,227,210,0.12)]"
                       : "glass-emerald hover:border-[#2BB673]/42 hover:shadow-[0_24px_70px_rgba(15,61,46,0.35)]"
@@ -186,7 +186,7 @@ export default function ProjectsSection() {
 
                     {/* Title & Copy */}
                     <h3
-                      className={`font-serif text-[25px] sm:text-[32px] md:text-[38px] leading-[1.06] tracking-[-0.02em] mb-2.5 sm:mb-3.5 transition-transform duration-500 group-hover:translate-x-0.5 ${
+                      className={`font-serif text-[17px] sm:text-[32px] md:text-[38px] leading-[1.15] sm:leading-[1.06] tracking-[-0.02em] mb-1.5 sm:mb-3.5 transition-transform duration-500 group-hover:translate-x-0.5 ${
                         isBeige ? "text-[#07110D]" : "text-[#EAE3D2]"
                       }`}
                     >
@@ -194,7 +194,7 @@ export default function ProjectsSection() {
                     </h3>
 
                     <p
-                      className={`text-[13px] sm:text-[14.5px] leading-[1.6] sm:leading-[1.68] max-w-[540px] mb-4 sm:mb-6 ${
+                      className={`text-[12px] sm:text-[14.5px] leading-[1.5] sm:leading-[1.68] max-w-[540px] mb-3 sm:mb-6 ${
                         isBeige ? "text-[#07110D]/74" : "text-[#C8B99E]/82"
                       }`}
                     >

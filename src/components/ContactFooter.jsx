@@ -121,7 +121,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-16 pb-12 sm:pb-20 border-b border-[#EAE3D2]/12">
           {/* Left Conversion Copy & Direct Channels */}
           <div className="lg:col-span-5 flex flex-col justify-between">
@@ -196,7 +196,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
 
           {/* Right Interactive Project Brief Form */}
           <div className="lg:col-span-7">
-            <div className="glass-emerald rounded-[20px] sm:rounded-[28px] p-5 sm:p-7 md:p-10">
+            <div className="glass-emerald rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-7 md:p-10">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}

@@ -33,7 +33,7 @@ export default function StackShowcase() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-14 lg:gap-16 items-start">
           {/* Sticky Editorial Left Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
@@ -72,7 +72,7 @@ export default function StackShowcase() {
           </div>
 
           {/* Right Architecture Cards */}
-          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-7">
+          <div className="lg:col-span-7 flex flex-col gap-2.5 sm:gap-7">
             {t.stack.layers.map((layer, idx) => {
               const Icon = ICONS[idx] || Layers;
               return (
@@ -86,37 +86,37 @@ export default function StackShowcase() {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="glass-emerald group rounded-[20px] sm:rounded-[26px] p-5 sm:p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
+                  className="glass-emerald group rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
                 >
-                  <div className="flex items-start justify-between gap-3 mb-4 sm:mb-6">
-                    <div className="flex items-center gap-3 sm:gap-4">
-                      <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105 shrink-0">
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <div className="flex items-start justify-between gap-2.5 mb-2.5 sm:mb-6">
+                    <div className="flex items-center gap-2.5 sm:gap-4">
+                      <div className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105 shrink-0">
+                        <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                       </div>
                       <div>
-                        <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#2BB673]">
+                        <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#2BB673]">
                           {layer.step} / {layer.phase}
                         </span>
                       </div>
                     </div>
-                    <span className="font-serif italic text-2xl sm:text-3xl text-[#EAE3D2]/20 group-hover:text-[#EAE3D2]/40 transition-colors">
+                    <span className="font-serif italic text-xl sm:text-3xl text-[#EAE3D2]/20 group-hover:text-[#EAE3D2]/40 transition-colors">
                       {layer.step}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-[22px] sm:text-[28px] md:text-[32px] leading-[1.15] text-[#EAE3D2] mb-2.5 sm:mb-4">
+                  <h3 className="font-serif text-[17px] sm:text-[28px] md:text-[32px] leading-[1.2] sm:leading-[1.15] text-[#EAE3D2] mb-1.5 sm:mb-4">
                     {layer.title}
                   </h3>
-                  <p className="text-[13px] sm:text-[14.5px] leading-[1.62] sm:leading-[1.7] text-[#C8B99E]/80 mb-5 sm:mb-7">
+                  <p className="text-[12px] sm:text-[14.5px] leading-[1.52] sm:leading-[1.7] text-[#C8B99E]/80 mb-3.5 sm:mb-7">
                     {layer.description}
                   </p>
 
                   {/* Architecture Tags */}
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-4 sm:pt-6 border-t border-[#EAE3D2]/10">
+                  <div className="flex flex-wrap gap-1 sm:gap-2 pt-3 sm:pt-6 border-t border-[#EAE3D2]/10">
                     {layer.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[9.5px] sm:text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
+                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-2 py-0.5 sm:px-3.5 sm:py-1.5 font-mono text-[9px] sm:text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
                       >
                         {tool}
                       </span>

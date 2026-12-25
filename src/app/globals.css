@@ -34,6 +34,11 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--text-beige);
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 html.lenis,

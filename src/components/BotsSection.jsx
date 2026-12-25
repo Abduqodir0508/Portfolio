@@ -13,7 +13,7 @@ export default function BotsSection() {
       id="bots"
       className="relative py-16 sm:py-24 md:py-32 hairline-t bg-[#091611]"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
           <div className="max-w-[640px]">
