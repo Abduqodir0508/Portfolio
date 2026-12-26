@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Send } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { SOCIAL_LINKS } from "@/lib/translations";
@@ -12,6 +12,15 @@ export default function Hero() {
   const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
   const frameRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  // Subtle parallax ONLY on background ambient accents
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const glowYTop = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const glowYBottom = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   // Subtle 3D tilt parallax for the portrait frame
   const mouseX = useMotionValue(0);
@@ -37,14 +46,17 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[auto] sm:min-h-screen flex flex-col justify-between pt-[66px] sm:pt-28 md:pt-32 overflow-hidden architectural-grid"
+      ref={sectionRef}
+      className="relative min-h-[auto] sm:min-h-screen flex flex-col justify-between pt-[66px] sm:pt-28 md:pt-32 overflow-x-clip architectural-grid"
     >
-      {/* Ambient Obsidian-Emerald Radial Lighting */}
-      <div
+      {/* Ambient Obsidian-Emerald Radial Lighting (subtle scroll parallax only) */}
+      <motion.div
+        style={{ y: glowYTop }}
         className="pointer-events-none absolute -top-40 right-[8%] w-[640px] h-[640px] rounded-full bg-[#186A4D]/22 blur-[130px] ambient-pulse"
         aria-hidden="true"
       />
-      <div
+      <motion.div
+        style={{ y: glowYBottom }}
         className="pointer-events-none absolute bottom-0 -left-40 w-[520px] h-[520px] rounded-full bg-[#0F3D2E]/30 blur-[120px]"
         aria-hidden="true"
       />
@@ -55,9 +67,9 @@ export default function Hero() {
           {/* Left Editorial Column */}
           <div className="lg:col-span-7 flex flex-col items-start">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-1.5 sm:gap-3 rounded-full border border-[#EAE3D2]/16 bg-[#0B1A14]/75 px-2.5 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md mb-4 sm:mb-8 max-w-full"
             >
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2BB673] shadow-[0_0_8px_#2BB673]" />
@@ -66,34 +78,30 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Masked Display Headline */}
+            {/* Staggered Fade + Upward Settle Headline */}
             <h1 className="font-serif font-light text-[#EAE3D2] tracking-[-0.025em] leading-[1.05] sm:leading-[0.94] mb-3.5 sm:mb-7">
-              <span className="block overflow-hidden pb-0.5 sm:pb-1">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-[clamp(2.1rem,9.5vw,2.75rem)] sm:text-[clamp(3.4rem,8vw,6.9rem)]"
-                >
-                  {t.hero.firstName}
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-1 sm:pb-2">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="block italic text-[#C8B99E] text-[clamp(2.1rem,9.5vw,2.75rem)] sm:text-[clamp(3.4rem,8vw,6.9rem)]"
-                >
-                  {t.hero.lastName}
-                </motion.span>
-              </span>
+              <motion.span
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="block text-[clamp(2.1rem,9.5vw,2.75rem)] sm:text-[clamp(3.4rem,8vw,6.9rem)]"
+              >
+                {t.hero.firstName}
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.58, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="block italic text-[#C8B99E] text-[clamp(2.1rem,9.5vw,2.75rem)] sm:text-[clamp(3.4rem,8vw,6.9rem)]"
+              >
+                {t.hero.lastName}
+              </motion.span>
             </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-[540px] text-[13px] sm:text-[15px] md:text-[17px] leading-[1.5] sm:leading-[1.68] text-[#EAE3D2]/76 font-light mb-5 sm:mb-10"
             >
               {t.hero.tagline}
@@ -101,9 +109,9 @@ export default function Hero() {
 
             {/* Conversion CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-2 sm:gap-3.5"
             >
               <MagneticButton

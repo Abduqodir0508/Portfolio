@@ -114,7 +114,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
   return (
     <footer
       id="contact"
-      className="relative pt-16 sm:pt-24 md:pt-36 pb-10 sm:pb-12 hairline-t bg-[#060E0B] overflow-hidden"
+      className="relative pt-16 sm:pt-24 md:pt-36 pb-10 sm:pb-12 hairline-t bg-[#060E0B] overflow-x-clip"
     >
       <div
         className="pointer-events-none absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-[#0F3D2E]/35 blur-[150px]"
@@ -194,8 +194,14 @@ export default function ContactFooter({ preselectedScope = "" }) {
             </div>
           </div>
 
-          {/* Right Interactive Project Brief Form */}
-          <div className="lg:col-span-7">
+          {/* Right Interactive Project Brief Form — Calm opacity + micro-y settle */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="glass-emerald rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-7 md:p-10">
               {submitted ? (
                 <motion.div
@@ -346,7 +352,7 @@ export default function ContactFooter({ preselectedScope = "" }) {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Legal / Brand Strip */}

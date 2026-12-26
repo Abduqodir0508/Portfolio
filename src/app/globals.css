@@ -96,7 +96,7 @@ html.lenis body {
   border-bottom: 1px solid rgba(234, 227, 210, 0.14);
 }
 
-/* Editorial Glass Surfaces */
+/* Editorial Glass Surfaces (iOS Safari GPU-accelerated to prevent backdrop-filter flicker) */
 .glass-emerald {
   background: linear-gradient(
     145deg,
@@ -105,8 +105,13 @@ html.lenis body {
     rgba(7, 17, 13, 0.88) 100%
   );
   border: 1px solid rgba(234, 227, 210, 0.14);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
 /* Warm Beige Editorial Contrast Surface */
@@ -114,6 +119,20 @@ html.lenis body {
   background: linear-gradient(155deg, #EFE9DA 0%, #E5DCC6 100%);
   color: #07110D;
   border: 1px solid rgba(7, 17, 13, 0.12);
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Standalone GPU Compositing Helper for Animated Rows */
+.card-gpu {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
 /* Dramatic Studio Portrait Blending */

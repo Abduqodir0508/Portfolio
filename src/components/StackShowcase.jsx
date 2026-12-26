@@ -26,7 +26,7 @@ export default function StackShowcase() {
     <section
       id="stack"
       ref={sectionRef}
-      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-x-clip"
     >
       <div
         className="pointer-events-none absolute top-1/3 left-0 w-[420px] h-[420px] rounded-full bg-[#0F3D2E]/22 blur-[120px]"
@@ -71,26 +71,37 @@ export default function StackShowcase() {
             </div>
           </div>
 
-          {/* Right Architecture Cards */}
-          <div className="lg:col-span-7 flex flex-col gap-2.5 sm:gap-7">
+          {/* Right Architecture Cards — Vertical Reveal (no horizontal slide-in) */}
+          <div className="relative lg:col-span-7 flex flex-col gap-2.5 sm:gap-7">
+            {/* Subtle Scroll-Linked Vertical Draw Track */}
+            <div
+              className="hidden sm:block pointer-events-none absolute left-0 top-2 bottom-2 w-px bg-[#EAE3D2]/08 -translate-x-5"
+              aria-hidden="true"
+            >
+              <motion.div
+                style={{ scaleY, transformOrigin: "top" }}
+                className="w-full h-full bg-gradient-to-b from-[#2BB673]/70 via-[#C8B99E]/40 to-transparent"
+              />
+            </div>
+
             {t.stack.layers.map((layer, idx) => {
               const Icon = ICONS[idx] || Layers;
               return (
                 <motion.article
                   key={layer.step}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: "some" }}
                   transition={{
-                    duration: 0.75,
-                    delay: idx * 0.08,
+                    duration: 0.48,
+                    delay: idx * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="glass-emerald group rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-7 md:p-10 transition-all duration-500 hover:border-[#2BB673]/38"
+                  className="glass-emerald card-gpu group rounded-[16px] sm:rounded-[26px] p-3.5 sm:p-7 md:p-10 transition-[transform,opacity,border-color,background-color] duration-300 hover:border-[#2BB673]/38"
                 >
                   <div className="flex items-start justify-between gap-2.5 mb-2.5 sm:mb-6">
                     <div className="flex items-center gap-2.5 sm:gap-4">
-                      <div className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-500 group-hover:scale-105 shrink-0">
+                      <div className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-[#EAE3D2]/16 bg-[#0F3D2E]/50 text-[#2BB673] transition-transform duration-300 group-hover:scale-105 shrink-0">
                         <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                       </div>
                       <div>
@@ -111,15 +122,23 @@ export default function StackShowcase() {
                     {layer.description}
                   </p>
 
-                  {/* Architecture Tags */}
+                  {/* Tech Stack Pills — Gentle Wave/Pop Stagger + Micro-tilt on Hover */}
                   <div className="flex flex-wrap gap-1 sm:gap-2 pt-3 sm:pt-6 border-t border-[#EAE3D2]/10">
-                    {layer.tools.map((tool) => (
-                      <span
+                    {layer.tools.map((tool, toolIdx) => (
+                      <motion.span
                         key={tool}
-                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-2 py-0.5 sm:px-3.5 sm:py-1.5 font-mono text-[9px] sm:text-[11px] text-[#EAE3D2]/90 transition-colors duration-300 hover:border-[#2BB673]/50 hover:text-[#FFFFFF]"
+                        initial={{ opacity: 0, scale: 0.9, y: 6 }}
+                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.08 + toolIdx * 0.035,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="rounded-full border border-[#EAE3D2]/14 bg-[#07110D]/55 px-2 py-0.5 sm:px-3.5 sm:py-1.5 font-mono text-[9px] sm:text-[11px] text-[#EAE3D2]/90 transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:rotate-[-1deg] hover:border-[#2BB673]/55 hover:text-[#FFFFFF]"
                       >
                         {tool}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </motion.article>

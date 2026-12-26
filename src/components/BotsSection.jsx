@@ -34,23 +34,23 @@ export default function BotsSection() {
           </div>
         </div>
 
-        {/* Precision Editorial Ledger */}
-        <div className="border-t border-[#EAE3D2]/14">
+        {/* Precision Editorial Ledger — Calm Vertical Row Reveal */}
+        <div className="border-t border-[#EAE3D2]/14 overflow-x-clip">
           {botsData.map((bot, idx) => (
             <motion.a
               key={bot.id}
               href={bot.url}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.6,
-                delay: idx * 0.06,
+                duration: 0.4,
+                delay: idx * 0.045,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-8 items-center py-5 sm:py-8 md:py-9 border-b border-[#EAE3D2]/14 hover:bg-[#0F3D2E]/18 px-3 md:px-5 -mx-3 md:-mx-5 rounded-2xl transition-all duration-300"
+              className="card-gpu group grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-8 items-center py-5 sm:py-8 md:py-9 border-b border-[#EAE3D2]/14 hover:bg-[#0F3D2E]/18 px-3 md:px-5 rounded-2xl transition-[transform,opacity,border-color,background-color] duration-300"
             >
               {/* Index & Tag */}
               <div className="lg:col-span-3 flex items-center gap-3 sm:gap-4">

@@ -10,7 +10,7 @@ export default function PackagesSection({ onSelectScope }) {
   return (
     <section
       id="packages"
-      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-x-clip"
     >
       <div className="mx-auto max-w-[1380px] px-3.5 sm:px-6 md:px-10">
         <div className="max-w-[680px] mb-8 sm:mb-14">
@@ -31,15 +31,15 @@ export default function PackagesSection({ onSelectScope }) {
             return (
               <motion.div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 0.7,
-                  delay: idx * 0.08,
+                  duration: 0.44,
+                  delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-8 md:p-9 flex flex-col justify-between transition-all duration-500 ${
+                className={`card-gpu rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-8 md:p-9 flex flex-col justify-between transition-[transform,opacity,border-color,background-color] duration-300 ${
                   isHighlighted
                     ? "editorial-beige-card shadow-[0_24px_80px_rgba(234,227,210,0.12)]"
                     : "glass-emerald hover:border-[#2BB673]/38"

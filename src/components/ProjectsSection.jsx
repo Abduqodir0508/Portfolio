@@ -45,7 +45,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-36 hairline-t overflow-x-clip"
     >
       <div
         className="pointer-events-none absolute top-0 right-1/4 w-[520px] h-[520px] rounded-full bg-[#186A4D]/14 blur-[140px]"
@@ -96,7 +96,7 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Projects Bento Grid */}
+        {/* Projects Bento Grid — Subtle Scale/Lift Entrance & Crisp Hover Elevation (no X-clipping) */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-6"
@@ -120,13 +120,18 @@ export default function ProjectsSection() {
               return (
                 <motion.article
                   key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  layout="position"
+                  initial={{ opacity: 0, scale: 0.97, y: 14 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{
+                    duration: 0.46,
+                    delay: Math.min((idx % 3) * 0.055, 0.12),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   onClick={() => setSelectedProject(project)}
-                  className={`${colSpan} group relative rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-7 md:p-9 cursor-pointer transition-all duration-500 flex flex-col justify-between min-h-[210px] sm:min-h-[340px] ${
+                  className={`${colSpan} card-gpu group relative rounded-[16px] sm:rounded-[28px] p-3.5 sm:p-7 md:p-9 cursor-pointer transition-[transform,opacity,border-color,background-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[210px] sm:min-h-[340px] ${
                     isBeige
                       ? "editorial-beige-card hover:shadow-[0_24px_70px_rgba(234,227,210,0.12)]"
                       : "glass-emerald hover:border-[#2BB673]/42 hover:shadow-[0_24px_70px_rgba(15,61,46,0.35)]"
